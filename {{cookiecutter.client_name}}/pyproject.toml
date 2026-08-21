@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "{{ cookiecutter.client_name }}"
+version = "0.1.0"
+description = "In-process PyTorch edge inference engine implementing the observability seam"
+authors = ["Engineering Team"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+pydantic = "^2.11.0"
+pydantic-settings = "^2.9.1"
+python-dotenv = "^1.1.0"
+loguru = "^0.7.3"
+prometheus-client = "^0.21.1"
+psutil = "^7.0.0"
+injector = "^0.22.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.5"
+black = "^25.1.0"
+ruff = "^0.11.6"
+pyright = "^1.1.402"
+import-linter = "^2.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+pythonpath = ["."]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pyright]
+pythonVersion = "3.11"
+pythonPlatform = "Linux"
+typeCheckingMode = "basic"
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+reportMissingImports = true
+reportMissingModuleSource = false
+
+[[tool.pyright.executionEnvironments]]
+root = "."
+pythonVersion = "3.11"

@@ -1,0 +1,10 @@
+[importlinter]
+root_packages =
+    src
+
+[importlinter:contract:layer-architecture]
+name = Edge inference layered architecture
+type = layers
+layers =
+    src.business_services
+    src.infra_services

@@ -1,0 +1,11 @@
+services:
+  demo:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.demo
+    ports:
+      - "{{ cookiecutter.metrics_port }}:{{ cookiecutter.metrics_port }}"
+    environment:
+      BACKEND: demo
+      METRICS_HOST: 0.0.0.0
+      METRICS_PORT: "{{ cookiecutter.metrics_port }}"
