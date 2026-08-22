@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post-generation hook: format Python sources for day-one-green make check."""
+"""Post-generation hook."""
 
 import shutil
 import subprocess
@@ -28,6 +28,6 @@ Next steps:
   make check && make test
   make run
 
-Mount edge-inference-engine-rules at .cursor/rules — see foundation README.
+Mount edge-inference-engine-rules @ v0.2.0 at .cursor/rules.
 """
 )

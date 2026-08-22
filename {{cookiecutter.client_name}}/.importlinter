@@ -6,5 +6,6 @@ root_packages =
 name = Edge inference layered architecture
 type = layers
 layers =
+    src.api
     src.business_services
     src.infra_services

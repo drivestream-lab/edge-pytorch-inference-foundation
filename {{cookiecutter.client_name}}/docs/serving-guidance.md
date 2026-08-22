@@ -1,27 +1,39 @@
 # Serving guidance
 
-## Checkpoints
+## Trees
 
 ```text
-model_checkpoints/
-  <model_name>/
-    <version>/
-      weights.pt   # or product-defined artifact name
+model_checkpoints/<model>/<version>/weights.pt
+model_configs/<model>/<version>/config.yaml   # class_names: [...]
 ```
 
-## Observability
+Load / shadow require **both** files (complete slot).
 
-Scrape `http://<host>:<METRICS_PORT>/metrics`.
+## HTTP seam (one port)
 
-Lifecycle gauge shape (agent seam):
+| Method | Path | Role |
+|--------|------|------|
+| GET | `/health` | Liveness — 200 with no model |
+| GET | `/metrics` | Prometheus text (SSOT for agent) |
+| POST | `/api/v1/load` | `{ "version": "1" }` → active |
+| POST | `/api/v1/shadow` | stage canary |
+| POST | `/api/v1/promote` | shadow → active; runner reloads |
 
-```text
-edge_model_role_info{model="...",version="...",role="active|shadow"} 1
-```
+Listen: `HOST` / `PORT` (default {{ cookiecutter.port }}).
 
-Ops and optional class/score reductions are updated by the runner. Demo backend
-uses the same names without GPU.
+Scrape: `http://<host>:<port>/metrics`
 
-## Evidence
+## Empty-legal boot
 
-Default `NullEvidenceSink`. Product implements `EvidenceSink` when needed.
+Unset `INITIAL_ACTIVE_VERSION` (or incomplete slot) → no active role gauge.
+Runner idles. Place files, then `POST /api/v1/load`.
+
+## Package split
+
+| Package | Owns |
+|---------|------|
+| `contract/` | Prometheus gauge schema |
+| `io/` | InputSource / EvidenceSink adapters |
+| `backends/` | InferenceBackend implementations |
+| `business_services/` | Lifecycle, runner, reduce |
+| `api/` | Chassis HTTP only |

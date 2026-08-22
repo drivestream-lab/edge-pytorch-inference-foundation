@@ -9,3 +9,6 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .env
+**/data/lab_frames/
+**/.venv/
+**/poetry.lock

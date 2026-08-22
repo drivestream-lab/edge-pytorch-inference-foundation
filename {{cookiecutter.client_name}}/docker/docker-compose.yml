@@ -1,11 +1,15 @@
 services:
-  demo:
+  engine:
     build:
       context: ..
-      dockerfile: docker/Dockerfile.demo
+      dockerfile: docker/Dockerfile.client
     ports:
-      - "{{ cookiecutter.metrics_port }}:{{ cookiecutter.metrics_port }}"
+      - "{{ cookiecutter.port }}:{{ cookiecutter.port }}"
     environment:
-      BACKEND: demo
-      METRICS_HOST: 0.0.0.0
-      METRICS_PORT: "{{ cookiecutter.metrics_port }}"
+      HOST: 0.0.0.0
+      PORT: "{{ cookiecutter.port }}"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:{{ cookiecutter.port }}/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

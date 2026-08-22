@@ -3,7 +3,6 @@ from src.io.sources.base import (
     InputSource,
     NullEvidenceSink,
     NullInputSource,
-    SyntheticInputSource,
 )
 
 __all__ = [
@@ -11,5 +10,4 @@ __all__ = [
     "InputSource",
     "NullEvidenceSink",
     "NullInputSource",
-    "SyntheticInputSource",
 ]

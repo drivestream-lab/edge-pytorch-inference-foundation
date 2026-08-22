@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "{{ cookiecutter.client_name }}"
-version = "0.1.0"
-description = "In-process PyTorch edge inference engine implementing the observability seam"
+version = "0.2.0"
+description = "In-process PyTorch edge inference engine — empty-legal boot + HTTP slot seam"
 authors = ["Engineering Team"]
 package-mode = false
 
@@ -14,9 +14,13 @@ loguru = "^0.7.3"
 prometheus-client = "^0.21.1"
 psutil = "^7.0.0"
 injector = "^0.22.0"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.34.0"}
+pyyaml = "^6.0.2"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.5"
+httpx = "^0.28.0"
 black = "^25.1.0"
 ruff = "^0.11.6"
 pyright = "^1.1.402"

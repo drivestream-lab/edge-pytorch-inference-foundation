@@ -53,9 +53,9 @@ edge_inference_class_confidence_mean = Gauge(
 
 def publish_class_stats(model: str, version: str, stats: ClassStats) -> None:
     for class_name, count in stats.counts.items():
-        edge_inference_class_count.labels(
-            model=model, version=version, class_name=class_name
-        ).set(count)
+        edge_inference_class_count.labels(model=model, version=version, class_name=class_name).set(
+            count
+        )
     for class_name, fraction in stats.fractions.items():
         edge_inference_class_fraction.labels(
             model=model, version=version, class_name=class_name

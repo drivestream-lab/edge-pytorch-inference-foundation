@@ -1,5 +1,5 @@
 {
   "client_name": "edge-pytorch-inference",
   "model_name": "example_model",
-  "metrics_port": "8002"
+  "port": "8002"
 }

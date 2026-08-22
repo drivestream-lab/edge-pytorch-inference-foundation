@@ -1,10 +1,10 @@
-"""Metrics reduce service — publish ops and class-stat gauges."""
+"""Metrics reduce service."""
 
 from __future__ import annotations
 
 import psutil
 
-from src.business_services.lifecycle_service import BaseBusinessService
+from src.business_services.base_business_service import BaseBusinessService
 from src.contract.ops_metrics import (
     edge_gpu_memory_used_bytes,
     edge_inference_fps,

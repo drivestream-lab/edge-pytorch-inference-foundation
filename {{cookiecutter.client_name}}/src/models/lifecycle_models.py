@@ -1,4 +1,4 @@
-"""Domain enums and lifecycle DTOs."""
+"""Domain and API DTOs — all Pydantic lives here."""
 
 from __future__ import annotations
 
@@ -12,18 +12,13 @@ class ModelRoleType(StrEnum):
     SHADOW = "shadow"
 
 
-class BackendType(StrEnum):
-    DEMO = "demo"
-    PYTORCH = "pytorch"
-
-
 class LifecycleSnapshot(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     model: str
-    active_version: str
+    active_version: str | None = None
     shadow_version: str | None = None
-    last_known_good_version: str
+    last_known_good_version: str | None = None
 
 
 class ClassStats(BaseModel):
@@ -49,3 +44,23 @@ class InferenceResult(BaseModel):
     class_stats: ClassStats | None = None
     scores: dict[str, float] = Field(default_factory=dict)
     payload: dict[str, object] = Field(default_factory=dict)
+
+
+class ModelVersionConfig(BaseModel):
+    """Loaded from model_configs/<model>/<version>/config.yaml."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    class_names: list[str] = Field(min_length=1)
+
+
+class HealthResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: str = "ok"
+
+
+class LoadVersionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    version: str = Field(min_length=1)

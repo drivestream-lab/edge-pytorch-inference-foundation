@@ -1,17 +1,21 @@
 from src.models.lifecycle_models import (
-    BackendType,
     ClassStats,
+    HealthResponse,
     InferenceFrame,
     InferenceResult,
     LifecycleSnapshot,
+    LoadVersionRequest,
     ModelRoleType,
+    ModelVersionConfig,
 )
 
 __all__ = [
-    "BackendType",
     "ClassStats",
+    "HealthResponse",
     "InferenceFrame",
     "InferenceResult",
     "LifecycleSnapshot",
+    "LoadVersionRequest",
     "ModelRoleType",
+    "ModelVersionConfig",
 ]
